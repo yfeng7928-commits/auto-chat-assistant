@@ -1,0 +1,35 @@
+{
+  "name": "auto-chat-assistant",
+  "version": "0.1.0",
+  "description": "Multi-domain auto-chat assistant for desktop",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:electron\"",
+    "dev:electron": "electron-dev .",
+    "dev:backend": "node --loader tsx/esm src/backend/server.ts",
+    "build": "npm run build:backend && npm run build:electron",
+    "build:backend": "tsc src/backend --outDir dist/backend",
+    "build:electron": "tsc src/main src/renderer --outDir dist",
+    "start": "electron dist/main/main.js",
+    "lint": "eslint src/",
+    "test": "jest"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "axios": "^1.6.0",
+    "sqlite3": "^5.1.6",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "openai": "^4.17.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.4",
+    "typescript": "^5.3.3",
+    "@types/react": "^18.2.0",
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2"
+  }
+}
